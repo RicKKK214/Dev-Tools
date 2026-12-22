@@ -18,7 +18,7 @@ export default function Footer() {
         <div className="footer-section">
           <h4>Categories</h4>
           {CATEGORIES.slice(0, 6).map(cat => (
-            <Link key={cat.id} to={`/?category=${cat.id}`}>{cat.name}</Link>
+            <Link key={cat.id} to={`/#cat-${cat.id}`}>{cat.name}</Link>
           ))}
         </div>
         

@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import SearchBar from './SearchBar';
 
 export default function Header() {
+  const { pathname } = useLocation();
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window !== 'undefined') {
       return (localStorage.getItem('theme') as 'light' | 'dark') || 
@@ -26,7 +27,7 @@ export default function Header() {
           <span>DevToolbox</span>
         </Link>
         
-        <SearchBar />
+        {pathname !== '/' && <SearchBar key={pathname} />}
         
         <nav className="header-nav" aria-label="Main navigation">
           <Link to="/guides" className="nav-text">Guides</Link>

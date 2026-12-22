@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { getPopularTools, getToolsByCategory } from '../data/tools';
 import { CATEGORIES } from '../config/site';
 import { useSeo } from '../hooks/useSeo';
-import SearchHome from '../components/SearchHome';
+import SearchBar from '../components/SearchBar';
 import AdSlot from '../components/AdSlot';
 
 export default function Home() {
@@ -12,6 +12,7 @@ export default function Home() {
     keywords: ['developer tools', 'json formatter', 'base64 encoder', 'jwt decoder', 'uuid generator', 'regex tester', 'online developer tools'],
   });
 
+  const categories = CATEGORIES.filter(cat => getToolsByCategory(cat.id).length > 0);
   const popular = getPopularTools();
 
   return (
@@ -21,7 +22,7 @@ export default function Home() {
         <p className="hero-subtitle">
           Fast, private, browser-based utilities for developers. No account required.
         </p>
-        <SearchHome />
+        <SearchBar home />
       </section>
 
       <AdSlot slot="home-top" format="horizontal" />
@@ -30,12 +31,12 @@ export default function Home() {
       <section>
         <h2 className="section-title">Categories</h2>
         <div className="categories-grid">
-          {CATEGORIES.map(cat => (
-            <a key={cat.id} href={`#cat-${cat.id}`} className="category-card">
+          {categories.map(cat => (
+            <Link key={cat.id} to={`#cat-${cat.id}`} className="category-card">
               <span className="cat-icon" aria-hidden="true">{cat.icon}</span>
               <div className="cat-name">{cat.name}</div>
               <div className="cat-desc">{cat.description}</div>
-            </a>
+            </Link>
           ))}
         </div>
       </section>
@@ -56,9 +57,8 @@ export default function Home() {
       <AdSlot slot="home-mid" format="horizontal" />
 
       {/* All Tools by Category */}
-      {CATEGORIES.map(cat => {
+      {categories.map(cat => {
         const catTools = getToolsByCategory(cat.id);
-        if (catTools.length === 0) return null;
         return (
           <section key={cat.id} id={`cat-${cat.id}`}>
             <h2 className="section-title">{cat.name} Tools</h2>

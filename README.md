@@ -59,7 +59,7 @@ A production-quality collection of free, fast, privacy-first developer tools tha
 
 ## Tech Stack
 
-- **React 18** with TypeScript
+- **React 19** with TypeScript
 - **Vite** for fast development and optimized builds
 - **React Router** for client-side routing
 - **Web Crypto API** for cryptographic operations
@@ -204,6 +204,15 @@ Google Analytics integration is prepared but disabled by default:
 - **ReDoS mitigation** — regex tool limits match count
 
 ## Testing
+
+Run `npm test` with Node.js 24. The JSON-to-CSV tests use the built-in
+Node test runner and require no package installation.
+
+The converter accepts one object or an array of objects. Columns follow
+first appearance across rows. Missing and null values produce empty cells.
+Nested objects and arrays are serialized as JSON. Choose Tab to export
+tab-separated data. Editing the input or delimiter clears the previous export.
+
 
 Test every tool manually with:
 - Valid input

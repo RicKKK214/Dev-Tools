@@ -9,7 +9,7 @@ export default function Privacy() {
   return (
     <div className="guide-content">
       <h1>Privacy Policy</h1>
-      <p>Last updated: September 2026</p>
+      <p>Last updated: December 2026</p>
 
       <h2>Overview</h2>
       <p>
@@ -41,8 +41,12 @@ export default function Privacy() {
 
       <h2>Advertising</h2>
       <p>
-        If advertising is enabled on this site, ad providers may use cookies to show relevant ads. 
-        We do not share any tool input data with advertisers. You can use ad blockers without restriction.
+        We use Google AdSense. Google and its partners may collect your IP address, browser
+        information and page URL and use cookies or similar identifiers to deliver and measure ads.
+        Depending on your choices, ads may be personalized based on visits to this and other sites.
+        Our tools do not send your inputs or results to Google as advertising data.
+        Learn <a href="https://policies.google.com/technologies/partner-sites">how Google uses data</a>
+        {' '}or change your preferences in <a href="https://myadcenter.google.com/">My Ad Center</a>.
       </p>
 
       <h2>Cookies</h2>

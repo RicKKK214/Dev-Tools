@@ -146,8 +146,6 @@ src/
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `ADS_ENABLED` | Enable advertising | `false` |
-| `ADSENSE_PUBLISHER_ID` | Google AdSense publisher ID | (empty) |
 | `GA_MEASUREMENT_ID` | Google Analytics measurement ID | (empty) |
 
 Configure these in `src/config/site.ts`.
@@ -161,9 +159,9 @@ Configure these in `src/config/site.ts`.
 ## Monetization Architecture
 
 ### Advertising (AdSense)
-- `AdSlot` component placed at strategic non-intrusive locations
-- Set `ADS_CONFIG.enabled = true` and add your publisher ID to enable
-- Ad locations: below hero, below tool interface, optional sidebar
+Production builds use `ADS_CONFIG` in `src/config/site.ts` to add one Auto ads script to the document head and generate `dist/ads.txt`. Set `enabled` to false and rebuild to remove both. Development and staging mode skip ads.
+
+Use a verified site in AdSense, configure a certified consent message where required and enable Auto ads under Ads → By site. Preview placements and exclude sensitive tool pages as appropriate. Check /ads.txt after deployment.
 
 ### Future Premium Features
 - Architecture supports adding: batch processing, API access, saved presets, custom themes

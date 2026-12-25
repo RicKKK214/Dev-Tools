@@ -16,11 +16,10 @@ export const ANALYTICS_CONFIG = {
   enabled: false,
 };
 
-// Ads - disabled by default
+// Google AdSense Auto ads (production builds only)
 export const ADS_CONFIG = {
-  enabled: false,
-  adSensePublisherId: '', // e.g., 'ca-pub-XXXXXXXXXXXXXXXX'
-  adSenseClientId: '', // e.g., 'XXXXXXXXXX'
+  enabled: true,
+  adSensePublisherId: 'ca-pub-8865890865367322',
 };
 
 // Tool categories

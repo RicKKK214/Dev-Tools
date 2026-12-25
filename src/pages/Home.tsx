@@ -3,7 +3,6 @@ import { getPopularTools, getToolsByCategory } from '../data/tools';
 import { CATEGORIES } from '../config/site';
 import { useSeo } from '../hooks/useSeo';
 import SearchBar from '../components/SearchBar';
-import AdSlot from '../components/AdSlot';
 
 export default function Home() {
   useSeo({
@@ -24,8 +23,6 @@ export default function Home() {
         </p>
         <SearchBar home />
       </section>
-
-      <AdSlot slot="home-top" format="horizontal" />
 
       {/* Categories */}
       <section>
@@ -53,8 +50,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-
-      <AdSlot slot="home-mid" format="horizontal" />
 
       {/* All Tools by Category */}
       {categories.map(cat => {

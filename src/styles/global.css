@@ -651,20 +651,6 @@ a:hover { color: var(--accent-hover); }
   font-family: var(--font-sans);
 }
 
-/* === Ad Slot === */
-.ad-slot {
-  background: var(--bg-secondary);
-  border: 1px dashed var(--border-color);
-  border-radius: var(--radius-md);
-  min-height: 90px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  margin: 1.5rem 0;
-}
-
 /* === Loading === */
 .loading-container {
   display: flex;

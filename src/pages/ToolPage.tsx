@@ -6,7 +6,6 @@ import Loading from '../components/Loading';
 import PrivacyNotice from '../components/PrivacyNotice';
 import RelatedTools from '../components/RelatedTools';
 import FaqSection from '../components/FaqSection';
-import AdSlot from '../components/AdSlot';
 
 interface ToolPageProps {
   tool: ToolDefinition;
@@ -209,8 +208,6 @@ export default function ToolPage({ tool }: ToolPageProps) {
         </Suspense>
       </div>
 
-      <AdSlot slot={`${tool.slug}-top`} format="horizontal" />
-
       {/* How to Use */}
       <section className="tool-section">
         <h2>How to Use {tool.name}</h2>
@@ -236,8 +233,6 @@ export default function ToolPage({ tool }: ToolPageProps) {
         <h2>About {tool.name}</h2>
         <p>{content.explanation}</p>
       </section>
-
-      <AdSlot slot={`${tool.slug}-bottom`} format="horizontal" />
 
       {/* FAQ */}
       <FaqSection items={content.faqs} />

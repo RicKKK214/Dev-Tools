@@ -13,6 +13,22 @@ interface ToolPageProps {
 
 // Tool-specific content
 const TOOL_CONTENT: Record<string, { explanation: string; howToUse: string[]; example: string; faqs: { question: string; answer: string }[] }> = {
+  'pdf-editor': {
+    howToUse: [
+      'Open a PDF or start with a blank A4 page.',
+      'Choose Replace and click a text line, or add a new text box. Double-click any text you added to edit it.',
+      'Drag items to move them. Use the corner handles to resize and the top handle to rotate.',
+      'Add another PDF to merge it, then use the page controls to change the order.',
+      'Download a copy and check the finished pages before sharing.',
+    ],
+    explanation: 'The editor works locally. Pages with edits become page images in the downloaded copy, so their text will no longer be searchable. Untouched PDF pages are copied. Forms, links, accessibility tags and digital signatures may change or be lost. Keep your original file.',
+    example: '',
+    faqs: [
+      { question: 'Can I change text on a scan?', answer: 'Scans are pictures. Cover an area and add text over it. Replace detects horizontal text in many digital PDFs. It does not perform OCR or reflow paragraphs.' },
+      { question: 'Can I use Cover to hide sensitive information?', answer: 'Use a dedicated redaction tool for confidential information. Cover is for visual corrections only.' },
+      { question: 'Can I open a locked PDF?', answer: 'Open an unlocked copy you have permission to edit. Large files depend on the memory available on your device.' },
+    ],
+  },
   'json-formatter': {
     explanation: 'The JSON Formatter takes raw or minified JSON data and reformats it with proper indentation and line breaks, making it easy to read and debug. It also validates the JSON structure, catching syntax errors with helpful messages.',
     howToUse: [

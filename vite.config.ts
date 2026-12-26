@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import { readdirSync, readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 
 import { ADS_CONFIG } from './src/config/site.ts'
@@ -8,6 +9,18 @@ const publisher = ADS_CONFIG.adSensePublisherId
 export default defineConfig({
   plugins: [
     react(),
+    {
+      name: 'pdf-resources',
+      apply: 'build',
+      buildStart() {
+        for (const dir of ['cmaps', 'standard_fonts', 'wasm']) {
+          const base = 'node_modules/pdfjs-dist/' + dir
+          for (const name of readdirSync(base)) {
+            this.emitFile({type: 'asset', fileName: 'pdf-assets/' + dir + '/' + name, source: readFileSync(base + '/' + name)})
+          }
+        }
+      },
+    },
     {
       name: 'adsense',
       apply: (_, env) => env.command === 'build' && env.mode === 'production' && ADS_CONFIG.enabled,
@@ -22,11 +35,13 @@ export default defineConfig({
       transformIndexHtml() {
         return [{
           tag: 'script',
-          attrs: {
-            async: true,
-            crossorigin: 'anonymous',
-            src: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisher}`,
-          },
+          children: `if (!/^[/]pdf-editor[/]?$/i.test(location.pathname)) {
+            const ad = document.createElement('script');
+            ad.async = true;
+            ad.crossOrigin = 'anonymous';
+            ad.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisher}';
+            document.head.appendChild(ad);
+          }`,
           injectTo: 'head',
         }]
       },

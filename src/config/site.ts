@@ -24,6 +24,7 @@ export const ADS_CONFIG = {
 
 // Tool categories
 export const CATEGORIES = [
+  { id: 'pdf', name: 'PDF', icon: '📄', description: 'Edit, sign and arrange PDF pages' },
   { id: 'json', name: 'JSON', icon: '{}', description: 'Format, validate, convert JSON data' },
   { id: 'encoding', name: 'Encoding', icon: '🔐', description: 'Encode and decode data formats' },
   { id: 'web', name: 'Web', icon: '🌐', description: 'Web development utilities' },

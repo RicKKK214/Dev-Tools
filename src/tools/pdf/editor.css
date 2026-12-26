@@ -1,0 +1,216 @@
+.tool-page:has(.pdf) {
+  max-width: 1180px;
+}
+.tool-interface:has(.pdf) {
+  padding: 0;
+  overflow: hidden;
+}
+.pdf {
+  font-size: 14px;
+  line-height: 1.45;
+  position: relative;
+}
+.pdf fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.pdf button,
+.pdf select,
+.pdf input[type='color'] {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  padding: 7px 10px;
+  min-height: 35px;
+  cursor: pointer;
+}
+.pdf button:enabled:hover,
+.pdf button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent-hover);
+}
+.pdf button:disabled {
+  opacity: 0.44;
+  cursor: default;
+}
+.pdf button.primary {
+  color: white;
+  background: #2563eb;
+  border-color: #2563eb;
+}
+.pdf button.primary:hover:enabled {
+  color: white;
+  background: #184dcd;
+}
+.pdf label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.pdf input[type='color'] {
+  padding: 3px;
+  width: 36px;
+}
+.pdf select {
+  padding: 4px;
+}
+.pdf .pdf-drop {
+  text-align: center;
+  padding: 42px 16px;
+  margin: 16px;
+  border: 2px dashed #94afe0;
+  border-radius: 12px;
+  background: linear-gradient(140deg, var(--bg-primary), var(--accent-light));
+}
+.pdf-drop.over {
+  outline: 3px solid var(--accent);
+}
+.pdf-drop h2 {
+  font-size: 23px;
+  margin: 8px 0 4px;
+}
+.pdf-drop p,
+.pdf small,
+.pdf-tip {
+  color: var(--text-secondary);
+}
+.pdf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+}
+.pdf-drop .pdf-row {
+  justify-content: center;
+  margin-top: 10px;
+  gap: 10px;
+}
+.pdf-drop button {
+  font-size: 15px;
+  padding: 12px 22px;
+}
+.pdf-file,
+.pdf-nav {
+  background: var(--bg-primary);
+  border-block: 1px solid var(--border-color);
+}
+.pdf-file strong,
+.pdf-space {
+  flex: 1;
+  min-width: 0;
+}
+.pdf-file strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pdf-format {
+  padding-top: 0;
+}
+.pdf small,
+.pdf-tip {
+  display: block;
+  font-size: 13px;
+  padding: 9px 14px;
+}
+.pdf-scroll {
+  overflow: auto;
+  background: #dfe5ee;
+  padding: 14px;
+  max-height: 76vh;
+  overscroll-behavior: contain;
+}
+.pdf-paper {
+  position: relative;
+  margin: auto;
+  box-shadow: 0 2px 10px #14264728;
+  background: white;
+}
+.pdf-stage > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pdf-stage .canvas-container {
+  position: relative;
+}
+.pdf .pdf-line {
+  position: absolute;
+  padding: 0;
+  min-height: 0;
+  background: #3677ef1f;
+  border: 1px solid #3476ff66;
+  border-radius: 1px;
+}
+.pdf .pdf-line:hover:enabled {
+  background: #3476ff40;
+}
+.pdf [role='alert'],
+.pdf p[role='status'] {
+  padding: 12px;
+  background: var(--accent-light);
+}
+.pdf [role='alert'] {
+  background: var(--error-bg);
+  color: var(--error);
+}
+@media (max-width: 680px) {
+  .pdf-row {
+    padding: 7px;
+    gap: 5px;
+  }
+  .pdf button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .pdf-file strong {
+    flex-basis: 100%;
+  }
+  .pdf .pdf-drop {
+    padding: 26px 8px;
+    margin: 8px;
+  }
+  .pdf-drop button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  .pdf-space {
+    display: none;
+  }
+  .pdf-scroll {
+    max-height: 65vh;
+  }
+}
+@media (max-width: 480px) {
+  .pdf-format label {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .pdf-format button {
+    padding-inline: 5px;
+  }
+  .pdf-format input[type='color'] {
+    width: 27px;
+  }
+  .pdf-format {
+    gap: 4px;
+  }
+  .pdf-file {
+    scroll-margin-top: 76px;
+  }
+  .pdf-nav button {
+    padding-inline: 7px;
+  }
+  .pdf .pdf-tools .pdf-format label input[type='range'] {
+    width: 65px;
+  }
+}

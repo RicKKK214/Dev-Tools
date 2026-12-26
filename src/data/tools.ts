@@ -57,6 +57,18 @@ const RegexTester = lazy(() => import('../tools/regex/RegexTester'));
 const ColorConverter = lazy(() => import('../tools/color/ColorConverter'));
 
 export const tools: ToolDefinition[] = [
+  {
+    id: 'pdf-editor', slug: 'pdf-editor', name: 'PDF Editor', category: 'pdf', popular: true,
+    description: 'Edit text, draw a signature, add photos and organize pages. Free, with no watermark.',
+    shortDescription: 'Edit, sign, merge and rearrange PDF pages',
+    seo: {
+      title: 'Free PDF Editor – Edit and Sign PDFs Online',
+      description: 'Add or replace text, draw, highlight, insert images and organize PDF pages in your browser.',
+      keywords: ['pdf editor', 'edit pdf', 'merge pdf', 'sign pdf', 'highlight', 'rotate pdf', 'annotate'],
+    },
+    relatedTools: [],
+    component: lazy(() => import('../tools/pdf/PdfEditor')),
+  },
   // JSON Tools
   {
     id: 'json-formatter',

@@ -19,7 +19,7 @@ export const ANALYTICS_CONFIG = {
 // Google AdSense Auto ads (production builds only)
 export const ADS_CONFIG = {
   enabled: true,
-  adSensePublisherId: 'ca-pub-8865890865367322',
+  adSensePublisherId: 'ca-pub-2602255773027580',
 };
 
 // Tool categories
